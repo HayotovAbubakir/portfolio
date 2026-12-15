@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abubakir Hayotov — Portfolio</title>
+<meta name="description" content="Abubakir Hayotov, frontend developer in Kokand, Uzbekistan. Sole developer of three production web systems: a company website, an internal project tracker and a training-center platform with a Telegram bot. Open to remote roles in European teams.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abubakir Hayotov, frontend developer">
+<meta property="og:description" content="Three production web systems, built end to end. React, TypeScript, Supabase, Firebase. Open to remote roles in European teams.">
+<meta name="theme-color" content="#E8EAED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' fill='%232B4BFF'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Personal portfolio of a frontend developer. Opens with an interactive 3D architectural study model whose blue buildings link to three case studies: a company website, an internal project tracker and a training-center platform with a Telegram bot. Light concrete-grey design with a night mode where the model's windows light up, plus English, Uzbek and Russian versions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<script>
+/* theme before first paint, so there is no flash */
+(function(){var t;try{t=localStorage.getItem('ah-theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t;})();
+</script>
+<style>
+:root{
+  --paper:#E8EAED;--plaster:#F5F6F7;--line:#CDD1D7;
+  --ink:#15171C;--ink2:#2A2E36;--graphite:#5A606B;
+  --cobalt:#2B4BFF;--cobalt-soft:#DDE3FF;
+  --shadow:rgba(21,23,28,.35);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,sans-serif;
+  --pad:clamp(1.25rem,4vw,3.5rem);
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --paper:#111318;--plaster:#1A1D24;--line:#2A2E37;
+  --ink:#ECEFF4;--ink2:#C9CED8;--graphite:#8F97A6;
+  --cobalt:#5B78FF;--cobalt-soft:#1E2A66;
+  --shadow:rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:hidden}
+::selection{background:var(--cobalt);color:#fff}
+
+/* scrollbar: a slim plinth-grey thumb on the page colour, cobalt when grabbed */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 22%,var(--paper));border:4px solid var(--paper);border-radius:999px;min-height:56px}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ink) 45%,var(--paper));border-width:3px}
+::-webkit-scrollbar-thumb:active{background:var(--cobalt);border-width:3px}
+::-webkit-scrollbar-corner{background:var(--paper)}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 30%,var(--paper)) var(--paper)}}
+
+/* language swap: each word rolls inside its own mask */
+.wl{display:inline}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block;will-change:transform}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+img{display:block;max-width:100%}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--cobalt);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem var(--pad);transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.mark{font:700 1.05rem/1 var(--display);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:.6rem;white-space:nowrap}
+.mark i{width:.7rem;height:.7rem;background:var(--cobalt);display:inline-block}
+.nav-r{display:flex;align-items:center;gap:clamp(.75rem,2.5vw,2rem)}
+.nav ul{list-style:none;display:flex;gap:clamp(1rem,2.5vw,2rem)}
+.nav ul a{text-decoration:none;font-size:.92rem;color:var(--graphite);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+.tools{display:flex;align-items:center;gap:.5rem}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:color-mix(in srgb,var(--plaster) 70%,transparent)}
+.lang button{border:0;background:none;cursor:pointer;font-size:.78rem;font-weight:600;letter-spacing:.02em;padding:.32rem .6rem;border-radius:999px;color:var(--graphite);transition:background .2s,color .2s}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.theme{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--plaster) 70%,transparent);display:grid;place-items:center;cursor:pointer;transition:transform .3s}
+.theme:hover{transform:rotate(18deg)}
+.theme svg{width:1rem;height:1rem}
+.theme .sun{display:none}
+[data-theme=dark] .theme .sun{display:block}
+[data-theme=dark] .theme .moon{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;padding:6rem var(--pad) 5.5rem;gap:2rem}
+.hero-copy{position:relative;z-index:2;max-width:38rem}
+.kicker{font-size:.95rem;color:var(--graphite);margin-bottom:1.4rem;display:flex;align-items:center;gap:.6rem}
+.kicker .dot{width:.5rem;height:.5rem;border-radius:50%;background:#1FAE6B;animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,174,107,.45)}70%{box-shadow:0 0 0 9px rgba(31,174,107,0)}100%{box-shadow:0 0 0 0 rgba(31,174,107,0)}}
+.name{font-family:var(--display);font-weight:800;font-size:clamp(3.4rem,8.6vw,8.4rem);line-height:.88;letter-spacing:-.045em;font-variation-settings:"opsz" 96}
+.name .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.name .in{display:block;white-space:nowrap}
+.name .ch{display:inline-block}
+.lede{margin-top:1.8rem;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.5;max-width:31ch;color:var(--ink2)}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.4rem;font:600 .95rem/1 var(--body);text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;background:transparent;transition:background .2s,color .2s,border-color .2s;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.stage{position:absolute;inset:0 0 0 30%;z-index:1;cursor:grab;touch-action:pan-y}
+.stage:active{cursor:grabbing}
+.stage canvas{display:block;width:100%!important;height:100%!important}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.82rem;line-height:1.3;padding:.55rem .75rem;border-radius:6px;opacity:0;transform:translate(-50%,-125%);transition:opacity .15s;white-space:nowrap}
+.tip b{display:block;font-weight:600}
+.tip span{opacity:.7}
+.hint{position:absolute;right:var(--pad);bottom:5.4rem;z-index:2;font-size:.82rem;color:var(--graphite);display:flex;align-items:center;gap:.5rem;background:color-mix(in srgb,var(--paper) 85%,transparent);backdrop-filter:blur(6px);padding:.4rem .7rem;border-radius:999px}
+.hint i{display:inline-block;width:.65rem;height:.65rem;background:var(--cobalt)}
+.strip{position:absolute;left:0;right:0;bottom:0;z-index:2;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;padding:1.1rem var(--pad);font-size:.92rem;color:var(--graphite);background:linear-gradient(to top,var(--paper) 60%,transparent)}
+.strip strong{color:var(--ink);font-weight:600}
+
+/* sections */
+section{padding:clamp(5rem,10vw,9rem) var(--pad)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:2rem;align-items:end;margin-bottom:clamp(3rem,6vw,5rem);padding-bottom:2rem;position:relative}
+.sec-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+.sec-head .rule{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.sec-head h2{font:800 clamp(2.4rem,5vw,4.4rem)/.95 var(--display);letter-spacing:-.04em;overflow:hidden;padding-bottom:.06em}
+.sec-head h2 span{display:block}
+.sec-head p{color:var(--graphite);max-width:46ch;justify-self:end}
+
+/* case studies */
+.case{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(2.5rem,5vw,4.5rem) 0;border-bottom:1px solid var(--line)}
+.case:last-child{border-bottom:0}
+.case h3{font:700 clamp(1.7rem,2.8vw,2.4rem)/1.05 var(--display);letter-spacing:-.03em;margin-bottom:1rem}
+.case .out{font-size:1.08rem;color:var(--ink2);margin-bottom:1.6rem;max-width:40ch}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.4rem;font-size:.93rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.facts dt{color:var(--graphite)}
+.facts dd{font-weight:500}
+.visit{display:inline-block;margin-top:1.5rem;font-weight:600;text-decoration:none;position:relative;padding-bottom:3px}
+.visit::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--cobalt);transform-origin:0 50%;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.visit:hover::after{transform:scaleX(.35)}
+
+/* mock UIs stay light, like real apps */
+.frame,.phone{--ink:#15171C;--graphite:#5A606B;color:#15171C}
+.frame{background:#F5F6F7;border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 30px 60px -30px var(--shadow);overflow:hidden}
+.bar{display:flex;align-items:center;gap:.4rem;padding:.7rem .9rem;border-bottom:1px solid #E4E6EA}
+.bar i{width:.6rem;height:.6rem;border-radius:50%;background:#D5D8DD}
+.bar span{margin-left:.8rem;flex:1;font-size:.78rem;color:#5A606B;background:#ECEEF1;border-radius:6px;padding:.3rem .7rem}
+.shot{aspect-ratio:16/10;overflow:hidden;background:#cfd3d8}
+.shot img{width:100%;height:118%;object-fit:cover;object-position:top}
+.app{display:grid;grid-template-columns:9.5rem 1fr;min-height:21rem;font-size:.84rem}
+.side{background:#F0F1F3;border-right:1px solid #E4E6EA;padding:1rem .8rem;display:flex;flex-direction:column;gap:.35rem;color:#5A606B}
+.side b{color:#15171C;font-size:.86rem;margin-bottom:.6rem}
+.side span{padding:.35rem .5rem;border-radius:6px}
+.side span.on{background:#fff;color:#15171C;font-weight:600}
+.main{padding:1rem 1.2rem}
+.main-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;gap:1rem}
+.main-top b{font-size:.95rem}
+.main-top em{font-style:normal;font-size:.75rem;color:#5A606B}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-weight:500;color:#5A606B;font-size:.74rem;padding:.4rem .5rem;border-bottom:1px solid #E4E6EA}
+.tbl td{padding:.62rem .5rem;border-bottom:1px solid #EEF0F2;white-space:nowrap}
+.tbl tbody tr:hover{background:#EEF1FF}
+.who{display:inline-flex;align-items:center;gap:.4rem}
+.who i{width:1.35rem;height:1.35rem;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:.62rem;font-weight:600;color:#fff}
+.pill{display:inline-block;padding:.18rem .55rem;border-radius:999px;font-size:.74rem;font-weight:500}
+.p-draw{background:#FFF1D6;color:#8A5A00}
+.p-rev{background:#E7E9ED;color:#3A3F49}
+.p-ok{background:#D9F4E6;color:#0D6B3D}
+.p-con{background:#DDE3FF;color:#1F35B8}
+.note{font-size:.76rem;color:#5A606B;margin-top:.7rem}
+.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.2rem;align-items:end}
+.att{padding:1rem 1.2rem;font-size:.84rem}
+.att-grid{display:grid;grid-template-columns:7.5rem repeat(5,1fr);gap:.45rem .35rem;align-items:center;margin-top:.8rem}
+.att-grid .h{font-size:.72rem;color:#5A606B;text-align:center}
+.att-grid .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell{height:1.35rem;border-radius:5px;background:#ECEEF1;transition:background .25s,transform .25s}
+.cell.y{background:#1FAE6B}
+.cell.n{background:#F2B8B5}
+.phone{background:#0B0C10;border-radius:28px;padding:.55rem;box-shadow:0 30px 60px -30px var(--shadow);outline:1px solid rgba(255,255,255,.06)}
+.screen{background:#E3E7EC;border-radius:22px;overflow:hidden;min-height:22rem;display:flex;flex-direction:column}
+.tg-top{background:#fff;padding:.7rem .9rem;display:flex;align-items:center;gap:.6rem;font-size:.8rem;border-bottom:1px solid #E4E6EA}
+.tg-top i{width:1.9rem;height:1.9rem;border-radius:50%;background:#2B4BFF;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:.75rem}
+.tg-top span{display:block;color:#5A606B;font-size:.7rem}
+.typing{display:inline-flex!important;gap:3px;margin-left:auto;opacity:0}
+.typing i{width:5px;height:5px;border-radius:50%;background:#9AA1AC;animation:bob 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.msgs{padding:.9rem .7rem;display:flex;flex-direction:column;gap:.5rem;flex:1;justify-content:flex-end}
+.msg{background:#fff;border-radius:12px 12px 12px 4px;padding:.55rem .7rem;font-size:.78rem;line-height:1.4;max-width:92%;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.msg small{display:block;text-align:right;color:#9AA1AC;font-size:.64rem;margin-top:.2rem}
+.msg.btns{background:transparent;box-shadow:none;padding:0;display:flex;gap:.35rem;max-width:100%}
+.msg.btns span{flex:1;text-align:center;background:rgba(255,255,255,.75);border-radius:8px;padding:.4rem;font-size:.72rem;color:#1F35B8;font-weight:600}
+
+/* about */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem)}
+.cols h4{font:700 1.15rem/1.2 var(--display);letter-spacing:-.01em;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1.5px solid var(--ink)}
+.cols ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;color:var(--ink2)}
+.cols li{transition:transform .25s,color .25s}
+.cols li:hover{transform:translateX(6px);color:var(--cobalt)}
+.timeline{margin-top:clamp(4rem,8vw,6rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:2rem}
+.timeline h2{font:800 clamp(2rem,4vw,3rem)/1 var(--display);letter-spacing:-.04em}
+.role{display:grid;grid-template-columns:9.5rem 1fr;gap:1.5rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+.role time{color:var(--graphite);font-size:.92rem}
+.role h5{font:700 1.2rem/1.2 var(--display);margin-bottom:.4rem}
+.role p{color:var(--ink2);font-size:.97rem}
+
+/* contact: always dark */
+.contact{--fg:#F5F6F7;background:#0E1014;color:var(--fg);padding:clamp(5rem,10vw,9rem) var(--pad) 2.5rem;border-top:1px solid #23262E}
+.contact .lead{color:#AEB6C4;max-width:44ch;font-size:1.08rem}
+.mail{display:block;font:800 clamp(1.9rem,6.2vw,6rem)/1.02 var(--display);letter-spacing:-.045em;margin:1.6rem 0 2rem;text-decoration:none;overflow:hidden;padding-bottom:.08em;word-break:break-word}
+.mail span{display:inline-block;transition:color .2s}
+.mail:hover span{color:#8EA2FF}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.contact .btn{border-color:var(--fg);color:var(--fg)}
+.contact .btn:hover{background:var(--fg);color:#15171C}
+.copied{font-size:.9rem;color:#8EA2FF;min-height:1.4em}
+.links{margin-top:clamp(3.5rem,7vw,6rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #2C3038}
+.links a,.links div{padding:1.3rem 1rem 1.3rem 0;text-decoration:none;font-size:.95rem}
+.links span{display:block;color:#7D8696;font-size:.8rem;margin-bottom:.2rem}
+.links a:hover strong{color:#8EA2FF}
+.links strong{font-weight:500;transition:color .2s}
+.foot{margin-top:3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:#7D8696}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;align-items:start;padding-top:6.5rem;padding-bottom:7rem}
+  .stage{inset:auto 0 4rem 0;height:46svh}
+  .hero-copy{max-width:none}
+  .hint{display:none}
+  .sec-head,.case,.timeline{grid-template-columns:1fr}
+  .sec-head p{justify-self:start}
+  .cols{grid-template-columns:1fr}
+  .links{grid-template-columns:1fr 1fr}
+  .duo{grid-template-columns:1fr}
+  .phone{max-width:20rem}
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .role{grid-template-columns:1fr;gap:.4rem}
+  .nav ul{display:none}
+  .mark{font-size:.95rem}
+}
+@media (max-width:420px){.mark{font-size:0;gap:0}.mark i{width:1rem;height:1rem}}
+@media (max-width:900px) and (max-height:760px){.stage{height:38svh}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="Abubakir Hayotov"><i></i>Abubakir Hayotov</a>
+  <div class="nav-r">
+    <ul>
+      <li><a href="#work" data-i="nav.work">Work</a></li>
+      <li><a href="#about" data-i="nav.exp">Experience</a></li>
+      <li><a href="#contact" data-i="nav.contact">Contact</a></li>
+    </ul>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="hero-copy">
+    <p class="kicker"><span class="dot"></span><span data-i="kicker">Frontend developer in Kokand, Uzbekistan</span></p>
+    <h1 class="name" aria-label="Abubakir Hayotov"><span class="ln"><span class="in" aria-hidden="true">Abubakir</span></span><span class="ln"><span class="in" aria-hidden="true">Hayotov</span></span></h1>
+    <p class="lede" data-i="lede">I build the web systems a whole company runs on, from the public site to the tools staff open every morning.</p>
+    <div class="ctas">
+      <a class="btn solid magnet" href="#work" data-i="cta1">See the work</a>
+      <a class="btn ghost magnet" href="#contact" data-i="cta2">Get in touch</a>
+    </div>
+  </div>
+  <div class="stage" id="stage" role="img" data-i-aria="stage"></div>
+  <div class="tip" id="tip"></div>
+  <p class="hint"><i></i><span data-i="hint">Blue buildings are my projects. Drag to turn the model.</span></p>
+  <div class="strip">
+    <span data-ih="strip1"><strong>Open to remote roles</strong> in European teams</span>
+    <span><span data-i="strip2">Kokand time</span> <strong id="clock">--:--</strong> (UTC+5)</span>
+    <span data-i="strip3">Relocation possible with visa sponsorship</span>
+  </div>
+</div>
+
+<section id="work">
+  <div class="sec-head">
+    <h2><span data-i="work.h">Three systems, one developer</span></h2>
+    <p data-i="work.p">At Kamol Project, an architecture studio with a training center, I was the only developer and delivered all three products below end to end.</p>
+    <i class="rule"></i>
+  </div>
+
+  <article class="case" id="case-site">
+    <div class="txt">
+      <h3 data-i="c1.h">Kamol Project website</h3>
+      <p class="out" data-i="c1.p">The studio's public storefront for presenting and selling architectural projects.</p>
+      <dl class="facts">
+        <dt data-i="f.role">Role</dt><dd data-i="c1.role">Sole developer, from build to launch</dd>
+        <dt data-i="f.status">Status</dt><dd data-i="c1.status">Live and selling projects</dd>
+        <dt data-i="f.for">For</dt><dd data-i="c1.for">Clients browsing and buying house designs</dd>
+      </dl>
+      <a class="visit" href="https://kamolproject.com" target="_blank" rel="noopener" data-i="c1.visit">Visit kamolproject.com</a>
+    </div>
+    <div class="frame visual">
+      <div class="bar"><i></i><i></i><i></i><span>kamolproject.com</span></div>
+      <div class="shot"><img id="shot" src="kamol.jpg" alt="Home page of kamolproject.com: a modern villa at dusk with the Kamol Project wordmark"></div>
+    </div>
+  </article>
+
+  <article class="case" id="case-crm">
+    <div class="txt">
+      <h3 data-i="c2.h">Internal project tracker</h3>
+      <p class="out" data-i="c2.p">Replaced paper notes and spreadsheets.</p>
+      <dl class="facts">
+        <dt data-i="f.users">Users</dt><dd data-i="c2.users">5 employees and 2 administrators</dd>
+        <dt data-i="f.replaced">Replaced</dt><dd data-i="c2.replaced">Paper notes and spreadsheets</dd>
+        <dt data-i="f.covers">Covers</dt><dd data-i="c2.covers">Project records, assignments, workflow stages</dd>
+      </dl>
+    </div>
+    <div class="frame visual">
+      <div class="bar"><i></i><i></i><i></i><span data-i="m.bar">Internal tracker</span></div>
+      <div class="app">
+        <div class="side"><b>Kamol Studio</b><span class="on" data-i="m.s1">Projects</span><span data-i="m.s2">Team</span><span data-i="m.s3">Clients</span><span data-i="m.s4">Reports</span></div>
+        <div class="main">
+          <div class="main-top"><b data-i="m.title">Active projects</b><em data-i="m.upd">Updated just now</em></div>
+          <table class="tbl">
+            <thead><tr><th data-i="m.th1">Project</th><th data-i="m.th2">Assigned to</th><th data-i="m.th3">Stage</th></tr></thead>
+            <tbody>
+              <tr><td data-i="m.r1">Two-storey house, Fergana</td><td><span class="who"><i style="background:#2B4BFF">AR</i>Aziz</span></td><td><span class="pill p-draw" data-i="st.draw">Working drawings</span></td></tr>
+              <tr><td data-i="m.r2">Café interior, Kokand</td><td><span class="who"><i style="background:#C2410C">MT</i>Malika</span></td><td><span class="pill p-rev" id="flip" data-i="st.rev">Client review</span></td></tr>
+              <tr><td data-i="m.r3">Cottage renovation</td><td><span class="who"><i style="background:#0F766E">BS</i>Bekzod</span></td><td><span class="pill p-con" data-i="st.con">Concept</span></td></tr>
+              <tr><td data-i="m.r4">Office facade</td><td><span class="who"><i style="background:#6D28D9">DK</i>Dilshod</span></td><td><span class="pill p-draw" data-i="st.viz">3D visualisation</span></td></tr>
+            </tbody>
+          </table>
+          <p class="note" data-i="m.note">Illustrative data. Client records are private.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case" id="case-school">
+    <div class="txt">
+      <h3 data-i="c3.h">Training center platform</h3>
+      <p class="out" data-i="c3.p">Student records, attendance and monthly payments, plus a Telegram bot for parents.</p>
+      <dl class="facts">
+        <dt data-i="f.users">Users</dt><dd data-i="c3.users">About 10 students, 3 teachers, 1 receptionist</dd>
+        <dt data-i="f.covers">Covers</dt><dd data-i="c3.covers">Records, attendance, monthly payments</dd>
+        <dt data-i="f.bot">Bot</dt><dd data-i="c3.bot">Payment reminders and attendance updates for parents</dd>
+      </dl>
+    </div>
+    <div class="duo visual">
+      <div class="frame att">
+        <div class="main-top"><b data-i="a.title">Attendance, this week</b><em data-i="a.group">Group A</em></div>
+        <div class="att-grid" id="att">
+          <span></span><span class="h" data-i="d1">Mon</span><span class="h" data-i="d2">Tue</span><span class="h" data-i="d3">Wed</span><span class="h" data-i="d4">Thu</span><span class="h" data-i="d5">Fri</span>
+        </div>
+        <p class="note" data-i="a.note">Illustrative data.</p>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="tg-top"><i>TC</i><div><b data-i="b.name">Training Center Bot</b><span data-i="b.bot">bot</span></div><span class="typing" id="typing"><i></i><i></i><i></i></span></div>
+        <div class="msgs" id="msgs">
+          <div class="msg"><span data-i="b.m1">Sardor arrived at the center at 14:02.</span><small>14:02</small></div>
+          <div class="msg"><span data-i="b.m2">Reminder: the December fee for Sardor is due on 20 December.</span><small>18:00</small></div>
+          <div class="msg btns"><span data-i="b.b1">Pay now</span><span data-i="b.b2">Remind me later</span></div>
+          <div class="msg"><span data-i="b.m3">Payment received. Thank you!</span><small>18:41</small></div>
+        </div>
+      </div></div>
+    </div>
+  </article>
+</section>
+
+<section id="about">
+  <div class="sec-head">
+    <h2><span data-i="about.h">How I work</span></h2>
+    <p data-i="about.p">I take a product from the first screen to the last integration.</p>
+    <i class="rule"></i>
+  </div>
+  <div class="cols">
+    <div><h4 data-i="col1">Interface</h4><ul><li data-i="k1">React and TypeScript</li><li>JavaScript, HTML, CSS</li><li>Tailwind CSS, Sass, Bootstrap</li><li>Vite</li></ul></div>
+    <div><h4 data-i="col2">Data and services</h4><ul><li data-i="k2">Supabase and Firebase</li><li data-i="k3">REST API integration</li><li data-i="k4">Face ID identification</li><li>Eskiz SMS API</li></ul></div>
+    <div><h4 data-i="col3">Around the edges</h4><ul><li data-i="k5">Python and Telegram bots</li><li data-i="k6">Git and GitHub</li><li data-i="k7">AI-assisted development</li><li data-i="k8">Blender with MCP, a prototype for text-to-3D models</li></ul></div>
+  </div>
+  <div class="timeline">
+    <h2 data-i="exp.h">Experience</h2>
+    <div>
+      <div class="role"><time data-i="r1.t">Jun 2026 to now</time><div><h5 data-i="r1.h">Web developer, Kamol Project</h5><p data-i="r1.p">Sole developer for an architecture studio and its training center in Kokand.</p></div></div>
+      <div class="role"><time data-i="r2.t">Dec 2025</time><div><h5 data-i="r2.h">Programming course, Pro Teach</h5><p data-i="r2.p">Completed with a certificate, available on request.</p></div></div>
+      <div class="role"><time data-i="r3.t">Languages</time><div><h5 data-i="r3.h">Uzbek, English, Russian</h5><p data-i="r3.p">Uzbek native. English A2 with a course certificate. Russian A2.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <p class="lead" data-i="ct.lead">Hiring a frontend developer for a European team? Write to me.</p>
+  <a class="mail" href="mailto:hayotovabubakir@gmail.com"><span>hayotovabubakir@gmail.com</span></a>
+  <div class="row">
+    <button class="btn magnet" id="copy" type="button" data-i="ct.copy">Copy email address</button>
+    <a class="btn magnet" href="https://t.me/abucha_o8" target="_blank" rel="noopener" data-i="ct.tg">Message on Telegram</a>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </div>
+  <div class="links">
+    <a href="https://github.com/HayotovAbubakir" target="_blank" rel="noopener"><span>GitHub</span><strong>HayotovAbubakir</strong></a>
+    <a href="https://linkedin.com/in/abubakir-hayotov-858a84366" target="_blank" rel="noopener"><span>LinkedIn</span><strong>abubakir-hayotov</strong></a>
+    <a href="https://t.me/abucha_o8" target="_blank" rel="noopener"><span>Telegram</span><strong>@abucha_o8</strong></a>
+    <div><span data-i="ct.phone">Phone</span><strong>+998 90 860 14 11</strong></div>
+  </div>
+  <div class="foot"><span>Abubakir Hayotov, 2026</span></div>
+</footer>
+
+<script>
+/* ───────── translations ───────── */
+const I18N={
+en:{
+"nav.work":"Work","nav.exp":"Experience","nav.contact":"Contact",
+"kicker":"Frontend developer in Kokand, Uzbekistan",
+"lede":"I build the web systems a whole company runs on, from the public site to the tools staff open every morning.",
+"cta1":"See the work","cta2":"Get in touch",
+"stage":"Interactive 3D model of a city block. The three blue buildings are my projects; select one to jump to it.",
+"hint":"Blue buildings are my projects. Drag to turn the model.",
+"strip1":"<strong>Open to remote roles</strong> in European teams","strip2":"Kokand time","strip3":"Relocation possible with visa sponsorship",
+"work.h":"Three systems, one developer",
+"work.p":"At Kamol Project, an architecture studio with a training center, I was the only developer and delivered all three products below end to end. Across them: React, TypeScript and JavaScript on the front, Supabase and Firebase for data, Face ID on two of the sites and the Eskiz SMS API for notifications.",
+"f.role":"Role","f.status":"Status","f.for":"For","f.users":"Users","f.replaced":"Replaced","f.covers":"Covers","f.bot":"Bot",
+"c1.h":"Kamol Project website","c1.p":"The studio's public storefront for presenting and selling architectural projects, with sign-in, a cart and a dark theme.",
+"c1.role":"Sole developer, from build to launch","c1.status":"Live and selling projects","c1.for":"Clients browsing and buying house designs","c1.visit":"Visit kamolproject.com",
+"c2.h":"Internal project tracker","c2.p":"Replaced paper notes and spreadsheets. Every project, who is working on it and what stage it is at now lives in one place.",
+"c2.users":"5 employees and 2 administrators","c2.replaced":"Paper notes and spreadsheets","c2.covers":"Project records, assignments, workflow stages",
+"c3.h":"Training center platform","c3.p":"Student records, attendance and monthly payments, plus a Telegram bot that tells parents the moment their child arrives or a payment is due.",
+"c3.users":"About 10 students, 3 teachers, 1 receptionist","c3.covers":"Records, attendance, monthly payments","c3.bot":"Payment reminders and attendance updates for parents",
+"m.bar":"Internal tracker","m.s1":"Projects","m.s2":"Team","m.s3":"Clients","m.s4":"Reports","m.title":"Active projects","m.upd":"Updated just now",
+"m.th1":"Project","m.th2":"Assigned to","m.th3":"Stage","m.r1":"Two-storey house, Fergana","m.r2":"Café interior, Kokand","m.r3":"Cottage renovation","m.r4":"Office facade",
+"st.draw":"Working drawings","st.rev":"Client review","st.ok":"Approved","st.con":"Concept","st.viz":"3D visualisation","m.note":"Illustrative data. Client records are private.",
+"a.title":"Attendance, this week","a.group":"Group A","d1":"Mon","d2":"Tue","d3":"Wed","d4":"Thu","d5":"Fri","a.note":"Illustrative data.",
+"b.name":"Training Center Bot","b.bot":"bot","b.m1":"Sardor arrived at the center at 14:02.","b.m2":"Reminder: the December fee for Sardor is due on 20 December.","b.b1":"Pay now","b.b2":"Remind me later","b.m3":"Payment received. Thank you!",
+"about.h":"How I work","about.p":"I take a product from the first screen to the last integration, and I use AI-assisted tools to deliver faster.",
+"col1":"Interface","col2":"Data and services","col3":"Around the edges",
+"k1":"React and TypeScript","k2":"Supabase and Firebase","k3":"REST API integration","k4":"Face ID identification","k5":"Python and Telegram bots","k6":"Git and GitHub","k7":"AI-assisted development","k8":"Blender with MCP, a prototype for text-to-3D models",
+"exp.h":"Experience",
+"r1.t":"Jun 2026 to now","r1.h":"Web developer, Kamol Project","r1.p":"Sole developer for an architecture studio and its training center in Kokand. Shipped the public website, the internal tracker and the training-center platform with its Telegram bot.",
+"r2.t":"Dec 2025","r2.h":"Programming course, Pro Teach","r2.p":"Completed with a certificate, available on request.",
+"r3.t":"Languages","r3.h":"Uzbek, English, Russian","r3.p":"Uzbek native. English A2 with a course certificate. Russian A2.",
+"ct.lead":"Hiring a frontend developer for a European team? Write to me.","ct.copy":"Copy email address","ct.copied":"Copied.","ct.fail":"Copy failed. The address is shown above.","ct.tg":"Message on Telegram","ct.phone":"Phone","ct.made":"Made with Three.js and GSAP",
+"t1":"Kamol Project website","s1":"Public site, live","t2":"Internal project tracker","s2":"7 daily users","t3":"Training center platform","s3":"Telegram bot included",
+"theme.dark":"Switch to dark mode","theme.light":"Switch to light mode"
+},
+uz:{
+"nav.work":"Ishlar","nav.exp":"Tajriba","nav.contact":"Aloqa",
+"kicker":"Qo‘qonlik frontend dasturchi",
+"lede":"Butun kompaniya tayanadigan veb-tizimlarni yarataman: ochiq saytdan tortib xodimlar har tong ochadigan ichki vositalargacha.",
+"cta1":"Ishlarimni ko‘rish","cta2":"Bog‘lanish",
+"stage":"Shahar kvartalining interaktiv 3D maketi. Uchta ko‘k bino mening loyihalarim; birini tanlasangiz, o‘sha loyihaga o‘tasiz.",
+"hint":"Ko‘k binolar mening loyihalarim. Maketni sudrab aylantiring.",
+"strip1":"<strong>Masofaviy ishga ochiqman</strong>, Yevropa jamoalarida","strip2":"Qo‘qon vaqti","strip3":"Viza homiyligi bilan ko‘chib o‘tishga tayyorman",
+"work.h":"Uchta tizim, bitta dasturchi",
+"work.p":"Arxitektura studiyasi va uning o‘quv markazi bo‘lgan Kamol Projectda yagona dasturchi edim va quyidagi uchta mahsulotni boshidan oxirigacha yaratdim. Ularda: frontendda React, TypeScript va JavaScript, ma’lumotlar uchun Supabase va Firebase, ikki saytda Face ID va bildirishnomalar uchun Eskiz SMS API.",
+"f.role":"Rol","f.status":"Holat","f.for":"Kim uchun","f.users":"Foydalanuvchilar","f.replaced":"Nimaning o‘rniga","f.covers":"Qamrovi","f.bot":"Bot",
+"c1.h":"Kamol Project veb-sayti","c1.p":"Studiyaning arxitektura loyihalarini namoyish etish va sotish uchun ochiq sayti: hisobga kirish, savat va tungi rejim bilan.",
+"c1.role":"Yagona dasturchi, ishlab chiqishdan ishga tushirishgacha","c1.status":"Ishlamoqda va loyihalar sotmoqda","c1.for":"Uy loyihalarini ko‘rib, sotib oluvchi mijozlar","c1.visit":"kamolproject.com saytiga o‘tish",
+"c2.h":"Ichki loyiha tizimi","c2.p":"Qog‘oz va elektron jadvallar o‘rnini egalladi. Har bir loyiha, unda kim ishlayotgani va hozir qaysi bosqichda ekani endi bir joyda.",
+"c2.users":"5 xodim va 2 administrator","c2.replaced":"Qog‘oz yozuvlar va jadvallar","c2.covers":"Loyiha ma’lumotlari, vazifalar, ish bosqichlari",
+"c3.h":"O‘quv markazi platformasi","c3.p":"O‘quvchilar ma’lumotlari, davomat va oylik to‘lovlar, hamda farzand kelganda yoki to‘lov muddati yaqinlashganda ota-onaga xabar beradigan Telegram bot.",
+"c3.users":"Taxminan 10 o‘quvchi, 3 o‘qituvchi, 1 qabulxona xodimi","c3.covers":"Ma’lumotlar, davomat, oylik to‘lovlar","c3.bot":"Ota-onalarga to‘lov eslatmalari va davomat xabarlari",
+"m.bar":"Ichki tizim","m.s1":"Loyihalar","m.s2":"Jamoa","m.s3":"Mijozlar","m.s4":"Hisobotlar","m.title":"Faol loyihalar","m.upd":"Hozirgina yangilandi",
+"m.th1":"Loyiha","m.th2":"Mas’ul","m.th3":"Bosqich","m.r1":"Ikki qavatli uy, Farg‘ona","m.r2":"Kafe interyeri, Qo‘qon","m.r3":"Kottej ta’miri","m.r4":"Ofis fasadi",
+"st.draw":"Ishchi chizmalar","st.rev":"Mijoz ko‘rib chiqmoqda","st.ok":"Tasdiqlandi","st.con":"Konsepsiya","st.viz":"3D vizualizatsiya","m.note":"Namuna ma’lumotlar. Mijozlar ma’lumoti maxfiy.",
+"a.title":"Davomat, shu hafta","a.group":"A guruh","d1":"Du","d2":"Se","d3":"Ch","d4":"Pa","d5":"Ju","a.note":"Namuna ma’lumotlar.",
+"b.name":"O‘quv markazi boti","b.bot":"bot","b.m1":"Sardor markazga soat 14:02 da keldi.","b.m2":"Eslatma: Sardorning dekabr oyi uchun to‘lovi 20-dekabrgacha.","b.b1":"To‘lash","b.b2":"Keyinroq eslatish","b.m3":"To‘lov qabul qilindi. Rahmat!",
+"about.h":"Qanday ishlayman","about.p":"Mahsulotni birinchi ekrandan oxirgi integratsiyagacha olib boraman va tezroq yetkazish uchun sun’iy intellekt vositalaridan foydalanaman.",
+"col1":"Interfeys","col2":"Ma’lumotlar va xizmatlar","col3":"Qo‘shimcha",
+"k1":"React va TypeScript","k2":"Supabase va Firebase","k3":"REST API integratsiyasi","k4":"Face ID identifikatsiyasi","k5":"Python va Telegram botlar","k6":"Git va GitHub","k7":"Sun’iy intellekt yordamida dasturlash","k8":"Blender va MCP: matndan 3D model yaratish prototipi",
+"exp.h":"Tajriba",
+"r1.t":"2026-yil iyundan hozirgacha","r1.h":"Veb-dasturchi, Kamol Project","r1.p":"Qo‘qondagi arxitektura studiyasi va uning o‘quv markazida yagona dasturchi. Ochiq sayt, ichki tizim va Telegram botli o‘quv markazi platformasini ishga tushirdim.",
+"r2.t":"2025-yil dekabr","r2.h":"Dasturlash kursi, Pro Teach","r2.p":"Sertifikat bilan tamomlangan, so‘rov bo‘yicha taqdim etaman.",
+"r3.t":"Tillar","r3.h":"O‘zbek, ingliz, rus","r3.p":"O‘zbek tili ona tilim. Ingliz tili A2, kurs sertifikati bor. Rus tili A2.",
+"ct.lead":"Yevropa jamoasi uchun frontend dasturchi kerakmi? Menga yozing.","ct.copy":"Emailni nusxalash","ct.copied":"Nusxalandi.","ct.fail":"Nusxalab bo‘lmadi. Manzil yuqorida ko‘rsatilgan.","ct.tg":"Telegramda yozish","ct.phone":"Telefon","ct.made":"Three.js va GSAP bilan yaratilgan",
+"t1":"Kamol Project veb-sayti","s1":"Ochiq sayt, ishlamoqda","t2":"Ichki loyiha tizimi","s2":"Har kuni 7 foydalanuvchi","t3":"O‘quv markazi platformasi","s3":"Telegram boti bilan",
+"theme.dark":"Tungi rejimga o‘tish","theme.light":"Kunduzgi rejimga o‘tish"
+},
+ru:{
+"nav.work":"Проекты","nav.exp":"Опыт","nav.contact":"Контакты",
+"kicker":"Frontend-разработчик из Коканда, Узбекистан",
+"lede":"Я создаю веб-системы, на которых держится работа всей компании: от публичного сайта до инструментов, которые сотрудники открывают каждое утро.",
+"cta1":"Смотреть проекты","cta2":"Связаться",
+"stage":"Интерактивная 3D-модель городского квартала. Три синих здания обозначают мои проекты; выберите одно, чтобы перейти к нему.",
+"hint":"Синие здания обозначают мои проекты. Потяните, чтобы повернуть макет.",
+"strip1":"<strong>Открыт к удалённой работе</strong> в европейских командах","strip2":"Время в Коканде","strip3":"Готов к переезду при визовой поддержке",
+"work.h":"Три системы, один разработчик",
+"work.p":"В Kamol Project, архитектурной студии с учебным центром, я был единственным разработчиком и сделал все три продукта от начала до конца. В них: React, TypeScript и JavaScript на фронтенде, Supabase и Firebase для данных, Face ID на двух сайтах и Eskiz SMS API для уведомлений.",
+"f.role":"Роль","f.status":"Статус","f.for":"Для кого","f.users":"Пользователи","f.replaced":"Что заменила","f.covers":"Охватывает","f.bot":"Бот",
+"c1.h":"Сайт Kamol Project","c1.p":"Публичный сайт студии для показа и продажи архитектурных проектов: со входом в аккаунт, корзиной и тёмной темой.",
+"c1.role":"Единственный разработчик, от разработки до запуска","c1.status":"Работает и продаёт проекты","c1.for":"Клиенты, которые выбирают и покупают проекты домов","c1.visit":"Открыть kamolproject.com",
+"c2.h":"Внутренняя система проектов","c2.p":"Заменила бумажные записи и таблицы. Каждый проект, кто над ним работает и на каком он этапе, теперь в одном месте.",
+"c2.users":"5 сотрудников и 2 администратора","c2.replaced":"Бумажные записи и таблицы","c2.covers":"Карточки проектов, назначения, этапы работы",
+"c3.h":"Платформа учебного центра","c3.p":"Данные учеников, посещаемость и ежемесячная оплата, а также Telegram-бот, который сообщает родителям, когда ребёнок пришёл или подходит срок оплаты.",
+"c3.users":"Около 10 учеников, 3 преподавателя, 1 сотрудник ресепшена","c3.covers":"Данные, посещаемость, ежемесячная оплата","c3.bot":"Напоминания об оплате и уведомления о посещаемости для родителей",
+"m.bar":"Внутренняя система","m.s1":"Проекты","m.s2":"Команда","m.s3":"Клиенты","m.s4":"Отчёты","m.title":"Активные проекты","m.upd":"Обновлено только что",
+"m.th1":"Проект","m.th2":"Исполнитель","m.th3":"Этап","m.r1":"Двухэтажный дом, Фергана","m.r2":"Интерьер кафе, Коканд","m.r3":"Ремонт коттеджа","m.r4":"Фасад офиса",
+"st.draw":"Рабочие чертежи","st.rev":"На согласовании","st.ok":"Утверждено","st.con":"Концепция","st.viz":"3D-визуализация","m.note":"Примерные данные. Данные клиентов конфиденциальны.",
+"a.title":"Посещаемость, эта неделя","a.group":"Группа A","d1":"Пн","d2":"Вт","d3":"Ср","d4":"Чт","d5":"Пт","a.note":"Примерные данные.",
+"b.name":"Бот учебного центра","b.bot":"бот","b.m1":"Сардор пришёл в центр в 14:02.","b.m2":"Напоминание: оплату Сардора за декабрь нужно внести до 20 декабря.","b.b1":"Оплатить","b.b2":"Напомнить позже","b.m3":"Оплата получена. Спасибо!",
+"about.h":"Как я работаю","about.p":"Веду продукт от первого экрана до последней интеграции и использую инструменты ИИ, чтобы делать это быстрее.",
+"col1":"Интерфейс","col2":"Данные и сервисы","col3":"Дополнительно",
+"k1":"React и TypeScript","k2":"Supabase и Firebase","k3":"Интеграция REST API","k4":"Идентификация Face ID","k5":"Python и Telegram-боты","k6":"Git и GitHub","k7":"Разработка с помощью ИИ","k8":"Blender и MCP: прототип генерации 3D-моделей из текста",
+"exp.h":"Опыт",
+"r1.t":"С июня 2026","r1.h":"Веб-разработчик, Kamol Project","r1.p":"Единственный разработчик архитектурной студии и её учебного центра в Коканде. Запустил публичный сайт, внутреннюю систему и платформу учебного центра с Telegram-ботом.",
+"r2.t":"Декабрь 2025","r2.h":"Курс программирования, Pro Teach","r2.p":"Окончен с сертификатом, предоставлю по запросу.",
+"r3.t":"Языки","r3.h":"Узбекский, английский, русский","r3.p":"Узбекский родной. Английский A2, есть сертификат курса. Русский A2.",
+"ct.lead":"Ищете frontend-разработчика в европейскую команду? Напишите мне.","ct.copy":"Скопировать email","ct.copied":"Скопировано.","ct.fail":"Не удалось скопировать. Адрес указан выше.","ct.tg":"Написать в Telegram","ct.phone":"Телефон","ct.made":"Сделано на Three.js и GSAP",
+"t1":"Сайт Kamol Project","s1":"Публичный сайт, работает","t2":"Внутренняя система проектов","s2":"7 пользователей каждый день","t3":"Платформа учебного центра","s3":"С Telegram-ботом",
+"theme.dark":"Включить тёмную тему","theme.light":"Включить светлую тему"
+}};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let LANG=(()=>{const s=store.get('ah-lang');if(I18N[s])return s;const n=(navigator.language||'en').slice(0,2);return I18N[n]?n:'en'})();
+const tr=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
+window.tr=tr;
+function updateThemeLabel(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  document.getElementById('theme').setAttribute('aria-label',tr(dark?'theme.light':'theme.dark'));
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=tr(el.dataset.i)});
+  document.querySelectorAll('[data-ih]').forEach(el=>{el.innerHTML=tr(el.dataset.ih)});
+  document.querySelectorAll('[data-i-aria]').forEach(el=>el.setAttribute('aria-label',tr(el.dataset.iAria)));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  updateThemeLabel();
+}
+
+/* attendance rows */
+(function(){
+  const rows=[["Sardor","yyyyy"],["Madina","yynyy"],["Jasur","yyyy-"],["Nilufar","nyyyy"],["Otabek","yyyyy"],["Zarina","yyny-"]];
+  const g=document.getElementById('att');
+  rows.forEach(([n,p])=>{const s=document.createElement('span');s.className='s';s.textContent=n;g.appendChild(s);
+    [...p].forEach(c=>{const d=document.createElement('span');d.className='cell';d.dataset.v=c;g.appendChild(d)})});
+})();
+/* split the name into letters for the entrance */
+document.querySelectorAll('.name .in').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>'<span class="ch">'+c+'</span>').join('')});
+applyLang();
+
+/* clock */
+(function(){
+  const el=document.getElementById('clock');
+  let f;try{f=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'})}catch(e){}
+  const t=()=>{if(f)el.textContent=f.format(new Date())};t();setInterval(t,15000);
+})();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* language switch: the words on screen roll up out of their masks,
+   the new words roll up in after them, top of the page first.
+   Off-screen text just changes; only what you can see animates. */
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function wrapWords(el,text){
+  el.innerHTML='<span class="wl">'+text.split(/(\s+)/).map(p=>!p?'':/^\s+$/.test(p)?' ':'<span class="w"><span>'+esc(p)+'</span></span>').join('')+'</span>';
+  return [...el.querySelectorAll('.w>span')];
+}
+function inView(el){
+  const r=el.getBoundingClientRect();
+  return r.width>0&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(el).visibility!=='hidden';
+}
+let swapping=false,pending=null;
+function swapLang(next){
+  if(next===LANG)return;
+  if(swapping){pending=next;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===next)));return}
+  store.set('ah-lang',next);
+  if(reduce||!window.gsap){LANG=next;applyLang();return}
+  swapping=true;
+  const vis=[...document.querySelectorAll('[data-i]')].filter(inView);
+  const rich=[...document.querySelectorAll('[data-ih]')].filter(inView);
+  const outW=vis.flatMap(el=>wrapWords(el,el.textContent));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===next)));
+  gsap.timeline()
+    .to(outW,{yPercent:-115,rotate:-3,duration:.32,ease:'power2.in',stagger:{amount:.22}})
+    .to(rich,{autoAlpha:0,y:-6,duration:.25,ease:'power2.in'},0)
+    .add(()=>{
+      LANG=next;applyLang();
+      const inW=vis.flatMap(el=>wrapWords(el,tr(el.dataset.i)));
+      gsap.set(inW,{yPercent:115,rotate:4});
+      gsap.timeline({onComplete(){
+        vis.forEach(el=>{el.textContent=tr(el.dataset.i)});
+        swapping=false;
+        if(pending&&pending!==LANG){const p=pending;pending=null;swapLang(p)}else pending=null;
+      }})
+        .to(inW,{yPercent:0,rotate:0,duration:.7,ease:'power4.out',stagger:{amount:.32}})
+        .fromTo(rich,{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.5,ease:'power3.out',clearProps:'transform'},.1);
+    });
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>swapLang(b.dataset.lang)));
+
+/* theme switch: a circle grows from the button (View Transitions); the 3D model fades to night */
+document.getElementById('theme').addEventListener('click',e=>{
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  const apply=()=>{document.documentElement.dataset.theme=next;store.set('ah-theme',next);updateThemeLabel();dispatchEvent(new CustomEvent('ah-theme',{detail:next}))};
+  if(!document.startViewTransition||reduce){apply();return}
+  const r0=e.currentTarget.getBoundingClientRect();
+  const x=r0.left+r0.width/2,y=r0.top+r0.height/2;
+  const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  const vt=document.startViewTransition(apply);
+  vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+});
+
+/* nav shadow */
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>20),{passive:true});
+
+/* copy */
+document.getElementById('copy').addEventListener('click',async()=>{
+  const out=document.getElementById('copied');
+  try{await navigator.clipboard.writeText('hayotovabubakir@gmail.com');out.textContent=tr('ct.copied')}
+  catch(e){out.textContent=tr('ct.fail')}
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.ticker.lagSmoothing(0); // keep wall-clock time even if the 3D scene drops frames
+
+/* scroll progress, scrubbed 1:1 */
+gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
+
+const mm=gsap.matchMedia();
+mm.add({ok:"(prefers-reduced-motion: no-preference)",fine:"(pointer: fine)"},(ctx)=>{
+  const {ok,fine}=ctx.conditions;
+  if(!ok){
+    document.querySelectorAll('#att .cell').forEach(c=>{if(c.dataset.v==='y')c.classList.add('y');if(c.dataset.v==='n')c.classList.add('n')});
+    document.querySelectorAll('.sec-head .rule').forEach(r=>r.style.transform='scaleX(1)');
+    return;
+  }
+
+  /* HERO: the model leads (module script); the name follows letter by letter */
+  const tl=gsap.timeline({defaults:{ease:"power4.out"},delay:.3});
+  tl.from(".nav",{yPercent:-100,duration:.8},0)
+    .from(".name .ln:nth-child(1) .ch",{yPercent:115,rotate:8,duration:1.05,stagger:.028},.1)
+    .from(".name .ln:nth-child(2) .ch",{yPercent:115,rotate:8,duration:1.05,stagger:.028},"<.14")
+    .from(".kicker",{y:10,autoAlpha:0,duration:.6},"<.1")
+    .from(".lede",{y:16,autoAlpha:0,duration:.75},"<.18")
+    .from(".ctas .btn",{y:12,autoAlpha:0,duration:.6,stagger:.07},"<.1")
+    .from(".strip,.hint",{autoAlpha:0,duration:.6},"<.3");
+
+  /* hero copy drifts up and fades as you leave it */
+  gsap.to(".hero-copy",{yPercent:-14,opacity:.2,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+
+  /* section heads: the heading rises out of a mask, the rule draws across */
+  gsap.utils.toArray('.sec-head').forEach(h=>{
+    gsap.timeline({scrollTrigger:{trigger:h,start:"top 80%"}})
+      .from(h.querySelector('h2 span'),{yPercent:110,duration:1,ease:"power4.out"})
+      .from(h.querySelector('p'),{y:16,autoAlpha:0,duration:.8,ease:"power3.out"},"<.15")
+      .to(h.querySelector('.rule'),{scaleX:1,duration:1.2,ease:"power3.inOut"},0);
+  });
+
+  /* case studies: the visual tilts up into place, the text follows */
+  gsap.utils.toArray('.case').forEach(c=>{
+    const v=c.querySelector('.visual'),t=c.querySelector('.txt');
+    gsap.timeline({scrollTrigger:{trigger:c,start:"top 78%"}})
+      .from(v,{y:80,rotateX:12,transformPerspective:1400,transformOrigin:"50% 100%",autoAlpha:0,duration:1.15,ease:"power3.out"})
+      .from(t.children,{y:22,autoAlpha:0,duration:.7,stagger:.08,ease:"power3.out"},"<.12");
+  });
+
+  /* case 1: screenshot drifts inside its frame */
+  gsap.to("#shot",{yPercent:-14,ease:"none",scrollTrigger:{trigger:"#case-site",start:"top bottom",end:"bottom top",scrub:true}});
+
+  /* case 2: the row highlights, its stage moves to Approved */
+  ScrollTrigger.create({trigger:"#case-crm",start:"top 55%",once:true,onEnter:()=>{
+    const row=document.querySelectorAll('#case-crm tbody tr')[1];
+    const p=document.getElementById('flip');
+    gsap.timeline({delay:.5})
+      .to(row,{backgroundColor:"#EEF1FF",duration:.3})
+      .to(p,{scale:.8,autoAlpha:0,duration:.22,onComplete:()=>{p.dataset.i='st.ok';p.textContent=tr('st.ok');p.className='pill p-ok'}},"+=.35")
+      .to(p,{scale:1,autoAlpha:1,duration:.5,ease:"back.out(2.6)"})
+      .to(row,{backgroundColor:"rgba(238,241,255,0)",duration:.8,clearProps:"backgroundColor"},"+=.4");
+  }});
+
+  /* case 3: attendance fills day by day, then the bot types and sends */
+  const cells=[...document.querySelectorAll('#att .cell')];
+  const msgs=gsap.utils.toArray('#msgs .msg');
+  const typing=document.getElementById('typing');
+  gsap.set(msgs,{autoAlpha:0,y:14,scale:.96,transformOrigin:"0 100%"});
+  ScrollTrigger.create({trigger:"#case-school",start:"top 55%",once:true,onEnter:()=>{
+    const tl=gsap.timeline();
+    for(let d=0;d<5;d++){
+      cells.filter((c,i)=>i%5===d).forEach((c,r)=>tl.call(()=>{if(c.dataset.v==='y')c.classList.add('y');else if(c.dataset.v==='n')c.classList.add('n')},null,d*.16+r*.025));
+    }
+    msgs.forEach((m,i)=>{
+      const at=.9+i*.85;
+      tl.to(typing,{opacity:1,duration:.15},at).to(typing,{opacity:0,duration:.15},at+.45)
+        .to(m,{autoAlpha:1,y:0,scale:1,duration:.45,ease:"back.out(1.8)"},at+.5);
+    });
+  }});
+
+  /* about: columns, then their items */
+  gsap.utils.toArray('.cols > div').forEach((col,i)=>{
+    gsap.timeline({scrollTrigger:{trigger:'.cols',start:"top 82%"}})
+      .from(col.querySelector('h4'),{y:18,autoAlpha:0,duration:.7,ease:"power3.out"},i*.1)
+      .from(col.querySelectorAll('li'),{x:-14,autoAlpha:0,duration:.5,stagger:.05,ease:"power3.out"},i*.1+.15);
+  });
+  gsap.from('.timeline h2',{yPercent:60,autoAlpha:0,duration:.9,ease:"power4.out",scrollTrigger:{trigger:'.timeline',start:"top 80%"}});
+  gsap.utils.toArray('.role').forEach(r=>gsap.from(r,{y:24,autoAlpha:0,duration:.7,ease:"power3.out",scrollTrigger:{trigger:r,start:"top 88%"}}));
+
+  /* contact: the address rises out of its mask */
+  gsap.timeline({scrollTrigger:{trigger:'#contact',start:"top 70%"}})
+    .from('.contact .lead',{y:14,autoAlpha:0,duration:.6,ease:"power3.out"})
+    .from('.mail span',{yPercent:110,duration:1.1,ease:"power4.out"},"<.1")
+    .from('.contact .row .btn',{y:12,autoAlpha:0,duration:.5,stagger:.07,ease:"power3.out"},"<.35")
+    .from('.links > *',{y:16,autoAlpha:0,duration:.5,stagger:.06,ease:"power3.out"},"<.15");
+
+  /* magnetic buttons, mouse only */
+  if(fine){
+    document.querySelectorAll('.magnet').forEach(b=>{
+      const xT=gsap.quickTo(b,'x',{duration:.45,ease:'power3'}),yT=gsap.quickTo(b,'y',{duration:.45,ease:'power3'});
+      b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();xT((e.clientX-r.left-r.width/2)*.22);yT((e.clientY-r.top-r.height/2)*.32)});
+      b.addEventListener('pointerleave',()=>{xT(0);yT(0)});
+    });
+  }
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const stage=document.getElementById('stage');
+const tip=document.getElementById('tip');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tr=window.tr||(k=>k);
+
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.NeutralToneMapping;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(28,1,.1,200);
+const CAM={x:23,y:18.5,z:23};
+camera.position.set(CAM.x,CAM.y,CAM.z);
+const target=new THREE.Vector3(-.9,1.1,.9);
+camera.lookAt(target);
+
+const hemi=new THREE.HemisphereLight(0xffffff,0x8d95a3,1.05);
+scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfffaf2,3.1);
+sun.position.set(11,17,3);
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:50});
+sun.shadow.bias=-.0004;sun.shadow.radius=5;
+scene.add(sun);
+
+/* window texture, used as an emissive map so windows only glow at night */
+const wc=document.createElement('canvas');wc.width=wc.height=256;
+const wx=wc.getContext('2d');wx.fillStyle='#000';wx.fillRect(0,0,256,256);
+let ws=5;const wr=()=>((ws=(ws*16807)%2147483647)-1)/2147483646;
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const v=wr();if(v>.42)continue;
+  wx.fillStyle=v<.08?'#FFF3DC':v<.3?'#FFC979':'#8A6A3C';
+  wx.fillRect(c*32+10,r*32+8,12,15);
+}
+const winTex=new THREE.CanvasTexture(wc);
+winTex.wrapS=winTex.wrapT=THREE.RepeatWrapping;winTex.colorSpace=THREE.SRGBColorSpace;
+
+const white=new THREE.MeshStandardMaterial({color:0xF2F3F5,roughness:.88,metalness:0,emissive:0xFFD9A0,emissiveMap:winTex,emissiveIntensity:0});
+const capMat=new THREE.MeshStandardMaterial({color:0xF2F3F5,roughness:.88});
+const base=new THREE.MeshStandardMaterial({color:0xE2E5E9,roughness:.95});
+const cobalt=new THREE.MeshStandardMaterial({color:0x3D5BFF,roughness:.55,metalness:0,emissive:0x2B4BFF,emissiveIntensity:.18});
+const edgeMat=new THREE.LineBasicMaterial({color:0xB9BFC8,transparent:true,opacity:.9});
+
+const city=new THREE.Group();scene.add(city);
+const plinth=new THREE.Mesh(new THREE.BoxGeometry(13.2,.5,13.2),base);
+plinth.position.y=-.25;plinth.receiveShadow=plinth.castShadow=true;city.add(plinth);
+const shadowMat=new THREE.ShadowMaterial({opacity:.09});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),shadowMat);
+ground.rotation.x=-Math.PI/2;ground.position.y=-.5;ground.receiveShadow=true;scene.add(ground);
+
+/* street lamps: tiny points that glow at night */
+const lampMat=new THREE.MeshBasicMaterial({color:0xFFD38A,transparent:true,opacity:0});
+const lampGeo=new THREE.SphereGeometry(.07,8,8);
+
+let seed=11;const rnd=()=>((seed=(seed*16807)%2147483647)-1)/2147483646;
+const projects={'1,4':{i:1,id:'case-site',h:3.6},'4,1':{i:2,id:'case-crm',h:2.8},'3,3':{i:3,id:'case-school',h:4.4}};
+const blocks=[],hits=[];
+const N=6,cell=2.05;
+
+/* side faces get world-scale UVs so windows tile at one size on every building */
+function worldUV(g,w,h,d){
+  const uv=g.attributes.uv,dims=[[d,h],[d,h],[0,0],[0,0],[w,h],[w,h]];
+  for(let f=0;f<6;f++)for(let v=0;v<4;v++){const i=f*4+v;uv.setXY(i,uv.getX(i)*dims[f][0]/4,uv.getY(i)*dims[f][1]/4)}
+}
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+  const x=(i-(N-1)/2)*cell,z=(j-(N-1)/2)*cell;
+  const proj=projects[i+','+j];
+  if(!proj&&rnd()<.12)continue;
+  const d=Math.hypot(x,z);
+  const parts=proj?1:(rnd()<.35?2:1);
+  for(let p=0;p<parts;p++){
+    const w=parts===1?cell*(.58+rnd()*.22):cell*.36;
+    const dp=cell*(.55+rnd()*.25);
+    const h=proj?proj.h:(.45+rnd()*1.7+(d<4.5?rnd()*2.2:0));
+    const g=new THREE.BoxGeometry(w,h,dp);g.translate(0,h/2,0);worldUV(g,w,h,dp);
+    const m=new THREE.Mesh(g,proj?cobalt:white);
+    m.position.set(x+(parts===2?(p?.42:-.42):0),0,z);
+    m.castShadow=m.receiveShadow=true;
+    m.scale.y=reduce?1:.001;
+    m.userData={h,d,proj};
+    if(!proj)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edgeMat));
+    city.add(m);blocks.push(m);
+    if(proj)hits.push(m);
+  }
+  if((i+j)%2===0){const l=new THREE.Mesh(lampGeo,lampMat);l.position.set(x+cell/2,.12,z+cell/2);city.add(l)}
+}
+hits.forEach(m=>{
+  const bb=new THREE.Box3().setFromObject(m);
+  const s=new THREE.Mesh(new THREE.BoxGeometry(bb.max.x-bb.min.x+.25,.08,bb.max.z-bb.min.z+.25),capMat);
+  s.castShadow=true;s.position.set(m.position.x,m.userData.h+.04,m.position.z);
+  s.visible=reduce;m.userData.cap=s;city.add(s);
+});
+
+/* day and night, blended by k (0 day, 1 night) */
+const C=h=>new THREE.Color(h);
+const DAY={white:C(0xF2F3F5),base:C(0xE2E5E9),edge:C(0xB9BFC8),sky:C(0xffffff),gnd:C(0x8d95a3),sun:C(0xfffaf2)};
+const NIGHT={white:C(0x2A2E37),base:C(0x1C1F26),edge:C(0x3E4452),sky:C(0x6F7FB0),gnd:C(0x14161C),sun:C(0xA9BCFF)};
+const mood={k:document.documentElement.dataset.theme==='dark'?1:0};
+function paint(){
+  const k=mood.k;
+  white.color.lerpColors(DAY.white,NIGHT.white,k);
+  capMat.color.copy(white.color);
+  base.color.lerpColors(DAY.base,NIGHT.base,k);
+  edgeMat.color.lerpColors(DAY.edge,NIGHT.edge,k);
+  hemi.color.lerpColors(DAY.sky,NIGHT.sky,k);hemi.groundColor.lerpColors(DAY.gnd,NIGHT.gnd,k);
+  hemi.intensity=1.05-.5*k;
+  sun.color.lerpColors(DAY.sun,NIGHT.sun,k);sun.intensity=3.1-2.1*k;
+  white.emissiveIntensity=1.35*k;
+  shadowMat.opacity=.09+.3*k;
+  lampMat.opacity=k;
+}
+paint();
+addEventListener('ah-theme',e=>{
+  const to=e.detail==='dark'?1:0;
+  if(reduce||!window.gsap){mood.k=to;paint();return}
+  gsap.to(mood,{k:to,duration:1.1,ease:"power2.inOut",onUpdate:paint,overwrite:true});
+});
+
+function resize(){
+  const r=stage.getBoundingClientRect();
+  camera.aspect=r.width/Math.max(r.height,1);
+  camera.fov=camera.aspect<1.3?32:28;
+  camera.updateProjectionMatrix();
+  renderer.setSize(r.width,r.height,false);
+}
+new ResizeObserver(resize).observe(stage);resize();
+
+/* entrance: the model leads. White mass rises from the centre out; the three projects land last */
+let introDone=reduce;
+if(!reduce&&window.gsap){
+  const whites=blocks.filter(b=>!b.userData.proj).sort((a,b)=>a.userData.d-b.userData.d);
+  const tl=gsap.timeline({delay:.15,onComplete:()=>{introDone=true}});
+  whites.forEach((b,k)=>tl.to(b.scale,{y:1,duration:.85+b.userData.h*.08,ease:"power3.out"},k*.018));
+  hits.forEach((b,k)=>tl.to(b.scale,{y:1,duration:1.1,ease:"back.out(1.6)",onComplete:()=>{b.userData.cap.visible=true}},.75+k*.14));
+  tl.from(city.rotation,{y:-.6,duration:2.4,ease:"power3.out"},0);
+}
+
+/* scroll: the model turns and the camera lifts as you leave the hero */
+let sp=0;
+if(!reduce&&window.ScrollTrigger){
+  ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',scrub:true,onUpdate:s=>{sp=s.progress}});
+}
+
+/* interaction: drag to turn, pointer parallax, hover and select the projects */
+let rotY=0,drag=false,lastX=0,vel=0,px=0,py=0,moved=0;
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+let hovered=null;
+function lift(m,up){
+  if(!window.gsap||!introDone)return;
+  gsap.to(m.scale,{y:up?1.08:1,duration:.45,ease:"power3.out",overwrite:true});
+  gsap.to(m.userData.cap.position,{y:m.userData.h*(up?1.08:1)+.04,duration:.45,ease:"power3.out",overwrite:true});
+}
+stage.addEventListener('pointerdown',e=>{drag=true;moved=0;lastX=e.clientX});
+addEventListener('pointerup',()=>{
+  if(drag&&hovered&&moved<6)document.getElementById(hovered.userData.proj.id).scrollIntoView({behavior:reduce?'auto':'smooth'});
+  drag=false;
+});
+stage.addEventListener('pointermove',e=>{
+  const r=stage.getBoundingClientRect();
+  if(drag){const dx=e.clientX-lastX;moved+=Math.abs(dx);vel=dx*.006;rotY+=vel;lastX=e.clientX}
+  px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;
+  ndc.set(px*2,-py*2);
+  ray.setFromCamera(ndc,camera);
+  const hit=ray.intersectObjects(hits)[0];
+  const h=hit?hit.object:null;
+  if(h!==hovered){
+    if(hovered)lift(hovered,false);
+    hovered=h;if(h)lift(h,true);
+    stage.style.cursor=h?'pointer':'';
+  }
+  if(h){
+    const hr=document.querySelector('.hero').getBoundingClientRect();
+    const n=h.userData.proj.i;
+    tip.innerHTML='<b>'+tr('t'+n)+'</b><span>'+tr('s'+n)+'</span>';
+    tip.style.left=(e.clientX-hr.left)+'px';tip.style.top=(e.clientY-hr.top)+'px';
+    tip.style.opacity=1;
+  }else tip.style.opacity=0;
+});
+stage.addEventListener('pointerleave',()=>{tip.style.opacity=0;px=py=0;if(hovered){lift(hovered,false);hovered=null}});
+
+let running=true,raf=0;
+new IntersectionObserver(([e])=>{running=e.isIntersecting;if(running&&!raf)loop()}).observe(stage);
+const clock=new THREE.Clock();
+function loop(){
+  if(!running){raf=0;return}
+  raf=requestAnimationFrame(loop);
+  const t=clock.getElapsedTime();
+  if(!drag){vel*=.94;rotY+=vel+(reduce?0:.0009)}
+  city.rotation.y+=((rotY+sp*1.1)-city.rotation.y)*.08;
+  if(!reduce){
+    camera.position.x+=((CAM.x+px*3)-camera.position.x)*.04;
+    camera.position.y+=((CAM.y-py*2+sp*9)-camera.position.y)*.04;
+    cobalt.emissiveIntensity=(.16+.5*mood.k)+Math.sin(t*1.6)*.06;
+  }
+  camera.lookAt(target);
+  renderer.render(scene,camera);
+}
+loop();
+</script>
+</body>
+</html>
