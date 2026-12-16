@@ -273,6 +273,7 @@ section{padding:clamp(5rem,10vw,9rem) var(--pad)}
     <div class="ctas">
       <a class="btn solid magnet" href="#work" data-i="cta1">See the work</a>
       <a class="btn ghost magnet" href="#contact" data-i="cta2">Get in touch</a>
+      <a class="btn ghost magnet" id="cv-hero" href="cv/Abubakir-Hayotov-CV-EN.pdf" download="Abubakir-Hayotov-CV-EN.pdf" data-i="cv.dl">Download CV</a>
     </div>
   </div>
   <div class="stage" id="stage" role="img" data-i-aria="stage"></div>
@@ -401,6 +402,10 @@ section{padding:clamp(5rem,10vw,9rem) var(--pad)}
     <a class="btn magnet" href="https://t.me/abucha_o8" target="_blank" rel="noopener" data-i="ct.tg">Message on Telegram</a>
     <span class="copied" id="copied" aria-live="polite"></span>
   </div>
+  <div class="row">
+    <a class="btn magnet" href="cv/Abubakir-Hayotov-CV-EN.pdf" download="Abubakir-Hayotov-CV-EN.pdf" data-i="cv.en">CV, English (EU format)</a>
+    <a class="btn magnet" href="cv/Abubakir-Hayotov-CV-UZ.pdf" download="Abubakir-Hayotov-CV-UZ.pdf" data-i="cv.uz">Resume, Uzbek</a>
+  </div>
   <div class="links">
     <a href="https://github.com/HayotovAbubakir" target="_blank" rel="noopener"><span>GitHub</span><strong>HayotovAbubakir</strong></a>
     <a href="https://linkedin.com/in/abubakir-hayotov-858a84366" target="_blank" rel="noopener"><span>LinkedIn</span><strong>abubakir-hayotov</strong></a>
@@ -444,6 +449,7 @@ en:{
 "r3.t":"Languages","r3.h":"Uzbek, English, Russian","r3.p":"Uzbek native. English A2 with a course certificate. Russian A2.",
 "ct.lead":"Hiring a frontend developer for a European team? Write to me.","ct.copy":"Copy email address","ct.copied":"Copied.","ct.fail":"Copy failed. The address is shown above.","ct.tg":"Message on Telegram","ct.phone":"Phone","ct.made":"Made with Three.js and GSAP",
 "t1":"Kamol Project website","s1":"Public site, live","t2":"Internal project tracker","s2":"7 daily users","t3":"Training center platform","s3":"Telegram bot included",
+"cv.dl":"Download CV","cv.en":"CV, English (EU format)","cv.uz":"Resume, Uzbek",
 "theme.dark":"Switch to dark mode","theme.light":"Switch to light mode"
 },
 uz:{
@@ -477,6 +483,7 @@ uz:{
 "r3.t":"Tillar","r3.h":"O‘zbek, ingliz, rus","r3.p":"O‘zbek tili ona tilim. Ingliz tili A2, kurs sertifikati bor. Rus tili A2.",
 "ct.lead":"Yevropa jamoasi uchun frontend dasturchi kerakmi? Menga yozing.","ct.copy":"Emailni nusxalash","ct.copied":"Nusxalandi.","ct.fail":"Nusxalab bo‘lmadi. Manzil yuqorida ko‘rsatilgan.","ct.tg":"Telegramda yozish","ct.phone":"Telefon","ct.made":"Three.js va GSAP bilan yaratilgan",
 "t1":"Kamol Project veb-sayti","s1":"Ochiq sayt, ishlamoqda","t2":"Ichki loyiha tizimi","s2":"Har kuni 7 foydalanuvchi","t3":"O‘quv markazi platformasi","s3":"Telegram boti bilan",
+"cv.dl":"CV’ni yuklab olish","cv.en":"CV, inglizcha (Yevropa)","cv.uz":"Rezyume, o‘zbekcha",
 "theme.dark":"Tungi rejimga o‘tish","theme.light":"Kunduzgi rejimga o‘tish"
 },
 ru:{
@@ -510,6 +517,7 @@ ru:{
 "r3.t":"Языки","r3.h":"Узбекский, английский, русский","r3.p":"Узбекский родной. Английский A2, есть сертификат курса. Русский A2.",
 "ct.lead":"Ищете frontend-разработчика в европейскую команду? Напишите мне.","ct.copy":"Скопировать email","ct.copied":"Скопировано.","ct.fail":"Не удалось скопировать. Адрес указан выше.","ct.tg":"Написать в Telegram","ct.phone":"Телефон","ct.made":"Сделано на Three.js и GSAP",
 "t1":"Сайт Kamol Project","s1":"Публичный сайт, работает","t2":"Внутренняя система проектов","s2":"7 пользователей каждый день","t3":"Платформа учебного центра","s3":"С Telegram-ботом",
+"cv.dl":"Скачать резюме","cv.en":"Резюме, английский (формат ЕС)","cv.uz":"Резюме, узбекский",
 "theme.dark":"Включить тёмную тему","theme.light":"Включить светлую тему"
 }};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -526,6 +534,8 @@ function applyLang(){
   document.querySelectorAll('[data-ih]').forEach(el=>{el.innerHTML=tr(el.dataset.ih)});
   document.querySelectorAll('[data-i-aria]').forEach(el=>el.setAttribute('aria-label',tr(el.dataset.iAria)));
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  const cvHero=document.getElementById('cv-hero');
+  if(cvHero){const f=LANG==='uz'?'UZ':'EN';cvHero.setAttribute('href','cv/Abubakir-Hayotov-CV-'+f+'.pdf');cvHero.setAttribute('download','Abubakir-Hayotov-CV-'+f+'.pdf')}
   updateThemeLabel();
 }
 
