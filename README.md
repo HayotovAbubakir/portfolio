@@ -14,4 +14,4 @@ No build step. Open `index.html`, or serve the folder:
 python -m http.server 8765
 ```
 
-Deployed on Cloudflare Pages.
+Deployed to portfolio.kamolproject.com by Cloudflare Workers Builds: every push to `main` runs `npx wrangler deploy`.
